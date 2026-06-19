@@ -1,0 +1,18 @@
+services:
+  - type: web
+    name: book-management-system
+    runtime: node
+    plan: free
+    buildCommand: npm install
+    startCommand: npm start
+    envVars:
+      - key: MONGO_URI
+        value: mongodb+srv://lasyabeedupalli_db_user:eosCpak8EjAgmUDq@books.7rw29lt.mongodb.net/bookdb?appName=books
+      - key: JWT_SECRET
+        value: lasyasecret12345
+      - key: CLOUDINARY_CLOUD_NAME
+        value: dqdpxqw0v
+      - key: CLOUDINARY_API_KEY
+        value: "378395698772294"
+      - key: CLOUDINARY_API_SECRET
+        value: "0mrONJgCngVOdS4aVJlRs-ZBaYc"

@@ -1,0 +1,5 @@
+node_modules/
+.env
+.DS_Store
+dummy_test_image.png
+/uploads

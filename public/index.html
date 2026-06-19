@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lumina - Book Management System</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Stylesheet -->
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Background Glow Blobs -->
+    <div class="glow-blob blob-1"></div>
+    <div class="glow-blob blob-2"></div>
+    <div class="glow-blob blob-3"></div>
+
+    <!-- Navigation Header -->
+    <header class="main-header">
+        <div class="header-container">
+            <div class="logo">
+                <i class="fa-solid fa-book-bookmark logo-icon"></i>
+                <span class="logo-text">Lumina</span>
+            </div>
+            
+            <div class="nav-controls">
+                <div class="auth-section" id="authSection">
+                    <!-- Dynamic auth buttons will be loaded here -->
+                    <button class="btn btn-primary" id="btnShowLogin">
+                        <i class="fa-solid fa-right-to-bracket"></i> Sign In
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Dashboard Layout -->
+    <main class="dashboard-container">
+        <!-- Dashboard Toolbar -->
+        <section class="toolbar">
+            <div class="search-bar-wrapper">
+                <i class="fa-solid fa-magnifying-glass search-icon"></i>
+                <input type="text" id="inputSearch" placeholder="Search by title, author or genre...">
+            </div>
+
+            <div class="filter-controls">
+                <button class="btn btn-filter active" data-genre="all">All Genres</button>
+                <button class="btn btn-filter" data-genre="Fiction">Fiction</button>
+                <button class="btn btn-filter" data-genre="Non-Fiction">Non-Fiction</button>
+                <button class="btn btn-filter" data-genre="Tech">Tech</button>
+                <button class="btn btn-filter" data-genre="Sci-Fi">Sci-Fi</button>
+                <button class="btn btn-filter" data-genre="Biography">Biography</button>
+            </div>
+
+            <div class="action-controls">
+                <button class="btn btn-success" id="btnAddBookTrigger" style="display: none;">
+                    <i class="fa-solid fa-plus"></i> Add New Book
+                </button>
+            </div>
+        </section>
+
+        <!-- Books Shelf/Grid -->
+        <section class="books-section">
+            <div class="section-header">
+                <h2>Explore Collection</h2>
+                <span class="books-count" id="booksCount">0 books available</span>
+            </div>
+
+            <!-- Loader -->
+            <div class="loader-wrapper" id="loader">
+                <div class="spinner"></div>
+                <p>Loading books from database...</p>
+            </div>
+
+            <!-- Empty State -->
+            <div class="empty-state" id="emptyState" style="display: none;">
+                <i class="fa-solid fa-folder-open empty-icon"></i>
+                <h3>No books found</h3>
+                <p>Try searching for something else or register/log in to add your own books.</p>
+            </div>
+
+            <!-- Book Cards Grid -->
+            <div class="books-grid" id="booksGrid">
+                <!-- Cards injected dynamically -->
+            </div>
+        </section>
+    </main>
+
+    <!-- Authentication Modal (Sign In / Sign Up) -->
+    <div class="modal" id="authModal">
+        <div class="modal-content glassmorphism">
+            <button class="modal-close" id="authModalClose"><i class="fa-solid fa-xmark"></i></button>
+            
+            <div class="auth-tabs">
+                <button class="auth-tab-btn active" id="tabLoginBtn">Sign In</button>
+                <button class="auth-tab-btn" id="tabRegisterBtn">Sign Up</button>
+            </div>
+
+            <!-- Login Form -->
+            <form class="auth-form active" id="loginForm">
+                <h2>Welcome Back</h2>
+                <p class="auth-sub">Enter your credentials to access the book manager.</p>
+                
+                <div class="form-group">
+                    <label for="loginEmail">Email Address</label>
+                    <div class="input-wrapper">
+                        <i class="fa-solid fa-envelope input-icon"></i>
+                        <input type="email" id="loginEmail" required placeholder="name@example.com">
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="loginPassword">Password</label>
+                    <div class="input-wrapper">
+                        <i class="fa-solid fa-lock input-icon"></i>
+                        <input type="password" id="loginPassword" required placeholder="••••••••">
+                    </div>
+                </div>
+
+                <button type="submit" class="btn btn-primary btn-block">
+                    <span>Sign In</span>
+                    <i class="fa-solid fa-arrow-right-to-bracket"></i>
+                </button>
+            </form>
+
+            <!-- Register Form -->
+            <form class="auth-form" id="registerForm">
+                <h2>Create Account</h2>
+                <p class="auth-sub">Sign up to add, edit, and delete books.</p>
+
+                <div class="form-group">
+                    <label for="registerName">Full Name</label>
+                    <div class="input-wrapper">
+                        <i class="fa-solid fa-user input-icon"></i>
+                        <input type="text" id="registerName" required placeholder="Your Name">
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="registerEmail">Email Address</label>
+                    <div class="input-wrapper">
+                        <i class="fa-solid fa-envelope input-icon"></i>
+                        <input type="email" id="registerEmail" required placeholder="name@example.com">
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="registerPassword">Password</label>
+                    <div class="input-wrapper">
+                        <i class="fa-solid fa-lock input-icon"></i>
+                        <input type="password" id="registerPassword" required placeholder="••••••••">
+                    </div>
+                </div>
+
+                <button type="submit" class="btn btn-primary btn-block">
+                    <span>Register Account</span>
+                    <i class="fa-solid fa-user-plus"></i>
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Add/Edit Book Modal -->
+    <div class="modal" id="bookModal">
+        <div class="modal-content glassmorphism">
+            <button class="modal-close" id="bookModalClose"><i class="fa-solid fa-xmark"></i></button>
+            <h2 id="bookModalTitle">Add New Book</h2>
+            <p class="auth-sub" id="bookModalSub">Input book details and upload a cover image.</p>
+
+            <form id="bookForm" enctype="multipart/form-data">
+                <input type="hidden" id="bookId">
+                
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label for="bookTitle">Book Title *</label>
+                        <input type="text" id="bookTitle" required placeholder="e.g., The Great Gatsby">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="bookAuthor">Author *</label>
+                        <input type="text" id="bookAuthor" required placeholder="e.g., F. Scott Fitzgerald">
+                    </div>
+                </div>
+
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label for="bookGenre">Genre</label>
+                        <select id="bookGenre">
+                            <option value="Fiction">Fiction</option>
+                            <option value="Non-Fiction">Non-Fiction</option>
+                            <option value="Tech">Tech</option>
+                            <option value="Sci-Fi">Sci-Fi</option>
+                            <option value="Biography">Biography</option>
+                            <option value="Other">Other</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="bookPrice">Price ($)</label>
+                        <input type="number" id="bookPrice" step="0.01" min="0" placeholder="e.g., 14.99">
+                    </div>
+                </div>
+
+                <!-- Drag & Drop Upload Zone -->
+                <div class="form-group">
+                    <label>Book Cover Image *</label>
+                    <div class="upload-zone" id="uploadZone">
+                        <input type="file" id="bookImage" accept="image/*" class="file-input">
+                        <div class="upload-prompt" id="uploadPrompt">
+                            <i class="fa-solid fa-cloud-arrow-up upload-icon"></i>
+                            <p class="upload-text">Drag & drop cover image or <span>browse</span></p>
+                            <span class="upload-limit">JPG, PNG, WEBP (Max 5MB)</span>
+                        </div>
+                        <div class="upload-preview" id="uploadPreview" style="display: none;">
+                            <img src="" alt="Book cover preview" id="previewImg">
+                            <button type="button" class="btn-remove-preview" id="btnRemovePreview">
+                                <i class="fa-solid fa-trash-can"></i> Remove Image
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="form-actions">
+                    <button type="button" class="btn btn-secondary" id="btnCancelBook">Cancel</button>
+                    <button type="submit" class="btn btn-primary" id="btnSaveBook">
+                        <span>Save Book</span>
+                        <i class="fa-solid fa-check"></i>
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Notification Toast Container -->
+    <div class="toast-container" id="toastContainer"></div>
+
+    <!-- Main JS Application -->
+    <script src="app.js"></script>
+</body>
+</html>

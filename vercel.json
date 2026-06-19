@@ -1,0 +1,30 @@
+{
+  "version": 2,
+  "builds": [
+    {
+      "src": "index.js",
+      "use": "@vercel/node"
+    },
+    {
+      "src": "public/**",
+      "use": "@vercel/static"
+    }
+  ],
+  "routes": [
+    {
+      "src": "/api/v1/(.*)",
+      "dest": "index.js"
+    },
+    {
+      "src": "/(.*)",
+      "dest": "public/$1"
+    }
+  ],
+  "env": {
+    "MONGO_URI": "mongodb+srv://lasyabeedupalli_db_user:eosCpak8EjAgmUDq@books.7rw29lt.mongodb.net/bookdb?appName=books",
+    "JWT_SECRET": "lasyasecret12345",
+    "CLOUDINARY_CLOUD_NAME": "dqdpxqw0v",
+    "CLOUDINARY_API_KEY": "378395698772294",
+    "CLOUDINARY_API_SECRET": "0mrONJgCngVOdS4aVJlRs-ZBaYc"
+  }
+}
