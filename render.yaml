@@ -7,7 +7,7 @@ services:
     startCommand: npm start
     envVars:
       - key: MONGO_URI
-        value: mongodb+srv://lasyabeedupalli_db_user:eosCpak8EjAgmUDq@books.7rw29lt.mongodb.net/bookdb?appName=books
+        value: mongodb+srv://lasyabeedupalli_db_user:eosCpak8EjAgmUDq@books.7rw29lt.mongodb.net/?appName=books
       - key: JWT_SECRET
         value: lasyasecret12345
       - key: CLOUDINARY_CLOUD_NAME
